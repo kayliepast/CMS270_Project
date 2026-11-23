@@ -14,3 +14,9 @@ class Closet:
 
     def is_empty(self):
         return len(self._items) == 0
+
+    def remove_item(self, item):
+        self._items.remove(item)
+
+    def clear(self):
+        self._items.clear()

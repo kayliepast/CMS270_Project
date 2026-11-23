@@ -19,6 +19,9 @@ class OutfitGenerator:
         if season not in SEASONS:
             raise ValueError(f"{season} is invalid, please enter winter, spring, summer, or fall")
 
+        if not -30 <= temperature <= 110:
+            raise ValueError(f"{temperature} is invalid, please enter a temperature between -30 and 110F")
+
         required = [Top, Bottom]
 
         if weather == "rainy" or   temperature <= 70:
@@ -29,7 +32,7 @@ class OutfitGenerator:
             match = self._find_match(category, weather, temperature, season)
             if match is None:
                 for listener in self._listeners:
-                    listener.outfit_failed(f"Please add a {category.__name__} that works with this temperature and weather")
+                    listener.outfit_failed(f"Please add a {category.__name__} that works with this temperature, weather, and season")
                 return None
             outfit[category.__name__] = match
 

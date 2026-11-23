@@ -6,7 +6,7 @@ WEATHER = {"sunny", "cloudy", "rainy", "snowy"}
 # Fabric options, split into light and heavy
 # light for when it is hot out, heavy for when it is cold out
 HEAVY = {"wool", "fleece", "knit"}
-LIGHT = {"cotton", "linen", "chiffon"}
+LIGHT = {"linen", "chiffon"}
 
 
 class ClothingItem(ABC):
