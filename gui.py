@@ -36,20 +36,25 @@ season_menu = ttk.Combobox(generate_frame, values=["Spring", "Summer", "Fall", "
 season_menu.place(x=85, y=100, width=150)
 season_menu.current(0)
 
+tk.Label(generate_frame, text = "Vibe").place(x=10,y=130)
+vibe_menu = ttk.Combobox(generate_frame, values = ["Casual", "Fancy", "Comfy"], state = "readonly")
+vibe_menu.place(x=85,y=130,width=150)
+vibe_menu.current(0)
+
 generate_button = tk.Button(generate_frame, text="Generate Outfit")
-generate_button.place(x=10, y=130, width=225)
+generate_button.place(x=10, y=165, width=225)
 
 results_frame = tk.Frame(generate_frame, borderwidth=1, relief="solid")
-results_frame.place(x=10, y=175, width=225, height=145)
+results_frame.place(x=10, y=205, width=225, height=125)
 
 top_result = tk.Label(results_frame, text="Top: ")
-top_result.place(x=8, y=15)
+top_result.place(x=8, y=10)
 
 bottom_result = tk.Label(results_frame, text="Bottom: ")
-bottom_result.place(x=8, y=56)
+bottom_result.place(x=8, y=48)
 
 jacket_result = tk.Label(results_frame, text="Jacket: ")
-jacket_result.place(x=8, y=97)
+jacket_result.place(x=8, y=86)
 
 # adding clothing items window (top right)
 add_frame = tk.Frame(root,borderwidth=1, relief="solid")
