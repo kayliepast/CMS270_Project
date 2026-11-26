@@ -6,6 +6,7 @@ from closet import Closet
 from clothing import Top, Bottom, Jacket, LIGHT, HEAVY
 from listener import OutfitListener
 from outfitgenerator import OutfitGenerator
+from viberule import Fancy, Comfy, Casual
 
 closet = Closet()
 generator = OutfitGenerator(closet)
@@ -36,8 +37,15 @@ season_menu = ttk.Combobox(generate_frame, values=["Spring", "Summer", "Fall", "
 season_menu.place(x=85, y=100, width=150)
 season_menu.current(0)
 
+vibe_rules = {
+    "Casual": Casual(),
+    "Fancy" : Fancy(),
+    "Comfy" : Comfy(),
+
+}
+
 tk.Label(generate_frame, text = "Vibe").place(x=10,y=130)
-vibe_menu = ttk.Combobox(generate_frame, values = ["Casual", "Fancy", "Comfy"], state = "readonly")
+vibe_menu = ttk.Combobox(generate_frame, values = list(vibe_rules) state = "readonly")
 vibe_menu.place(x=85,y=130,width=150)
 vibe_menu.current(0)
 
@@ -164,7 +172,12 @@ def show_fabric_guide():
         "Jackets\n"
         "Rain requires a waterproof jacket. In other weather, the app "
         "requires a jacket at 70°F or cooler. Jacket fabric does not "
-        "affect the match.",
+        "affect the match.\n\n" 
+        "Vibes\n"
+        "• Casual:Any color in cotton, linen, or polyester  \n"
+        "• Fancy: Muted colors in chiffon, silk, linen, or wool \n"
+        "• Comfy: Muted colors in cotton, fleece, or knit \n\n"
+        ,
         parent=root,
     )
 

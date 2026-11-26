@@ -1,4 +1,5 @@
 from clothing import WEATHER, Top, Bottom, Jacket
+from viberule import casual, fancy, comfy
 
 SEASONS = {"winter", "spring", "summer", "fall"}
 
@@ -32,7 +33,7 @@ class OutfitGenerator:
             match = self._find_match(category, weather, temperature, season)
             if match is None:
                 for listener in self._listeners:
-                    listener.outfit_failed(f"Please add a {category.__name__} that works with this temperature, weather, and season")
+                    listener.outfit_failed(f"Please add a {category.__name__} that works with this temperature, weather, season, and vibe")
                 return None
             outfit[category.__name__] = match
 
@@ -43,11 +44,10 @@ class OutfitGenerator:
 
 
     def _find_match(self, category, weather, temperature, season):
-        for item in self._closet.get_items():
-            if (
-                isinstance(item, category)
-                and item.matches_season(season)
-                and item.is_suitable(weather, temperature)
-            ):
-                return item
-        return None
+        proper_clothing = [
+            item for item in self._closet.get_items()
+            if isinstance(item, category)
+            and item.matches_season(season)
+            and item.is_suitable(weather, temperature)
+            ]
+        return self._vibe_rule.pick(proper_clothing)
