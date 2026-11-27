@@ -13,7 +13,7 @@ class Fancy(VibeRule):
         matches = [
             item for item in proper_clothing
             if item.get_fabric().strip().lower()
-            in {"silk", "wool", "linen"}
+            in {"silk", "wool", "linen", "chiffon", "leather"}
             and item.get_color().strip().lower()
             in {"black", "white", "navy", "burgundy", "cream"}
         ]
@@ -25,7 +25,7 @@ class Casual(VibeRule):
         matches = [
             item for item in proper_clothing
             if item.get_fabric().strip().lower()
-            in {"cotton", "linen", "polyester"}     
+            in {"cotton", "linen", "polyester", "denim"}     
         ]
         return random.choice(matches) if matches else None
   

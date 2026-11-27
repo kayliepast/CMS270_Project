@@ -9,7 +9,6 @@ from outfitgenerator import OutfitGenerator
 from viberule import Fancy, Comfy, Casual
 
 closet = Closet()
-generator = OutfitGenerator(closet)
 
 
 root = tk.Tk()
@@ -44,8 +43,11 @@ vibe_rules = {
 
 }
 
+generator = OutfitGenerator(closet, vibe_rules ["Casual"])
+
+
 tk.Label(generate_frame, text = "Vibe").place(x=10,y=130)
-vibe_menu = ttk.Combobox(generate_frame, values = list(vibe_rules) state = "readonly")
+vibe_menu = ttk.Combobox(generate_frame, values = list(vibe_rules), state = "readonly")
 vibe_menu.place(x=85,y=130,width=150)
 vibe_menu.current(0)
 
@@ -171,11 +173,11 @@ def show_fabric_guide():
         "must match one of those checks. \n\n"
         "Jackets\n"
         "Rain requires a waterproof jacket. In other weather, the app "
-        "requires a jacket at 70°F or cooler. Jacket fabric does not "
-        "affect the match.\n\n" 
+        "requires a jacket at 70°F or cooler. Jackets must also match "
+        "the selected vibe, which can limit their fabric and color.\n\n" 
         "Vibes\n"
-        "• Casual:Any color in cotton, linen, or polyester  \n"
-        "• Fancy: Muted colors in silk, linen, or wool \n"
+        "• Casual:Any color in cotton, linen, denim, or polyester  \n"
+        "• Fancy: Muted colors in silk, linen, chiffon, leather, or wool \n"
         "• Comfy: Muted colors in cotton, fleece, or knit \n\n"
         ,
         parent=root,
@@ -205,18 +207,15 @@ def handle_add_item():
     if summer.get():
         seasons.append("Summer")
 
-    if not all((item_type, name, color, fabric, seasons)):
-        messagebox.showerror("Error", "Please fill in all fields and select at least one season.")
+
+    try:
+        new_item = create_item(
+            item_type, name, color, fabric, seasons,
+            waterproof=waterproof_var.get() == "Yes",
+        )
+    except ValueError as error:
+        messagebox.showerror("Error", str(error), parent=root)
         return
-
-    new_item = create_item(
-        item_type, name, color, fabric, seasons 
-        waterproof_var.get() == "Yes"
-    )
-
-    if new_item is None:
-        Messagebox.showerror("Error, Please select valid clothing type")
-    
     
 
     closet.add_item(new_item)

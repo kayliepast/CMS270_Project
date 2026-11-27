@@ -13,7 +13,7 @@ class ClothingItem(ABC):
     def __init__(self, name, color, fabric, season):
         self._name = name
         self._color = color
-        self._fabric = fabric.lower()
+        self._fabric = fabric.strip().lower()
         self._seasons = [s.lower() for s in season]
 
     def get_name(self):
@@ -70,13 +70,17 @@ class Jacket(ClothingItem):
             return self._waterproof
         
         return temperature <= 70
-    
-def create_item(item_type, color, fabric, seasons, waterproof):
+
+    # AI generated suggestion
+def create_item(item_type, name, color, fabric, seasons, waterproof=False):
+    if not all((item_type, name, color, fabric, seasons)):
+        raise ValueError("Please fill in all fields and select at least one season.")
+
     if item_type == "Top":
         return Top(name, color, fabric, seasons)
-    elif item_type == "Bottom":
+    if item_type == "Bottom":
         return Bottom(name, color, fabric, seasons)
-    elif item_type == "Jacket":
+    if item_type == "Jacket":
         return Jacket(name, color, fabric, seasons, waterproof)
-    else:
-        return None
+
+    raise ValueError("Please select a valid clothing type.")

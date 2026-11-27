@@ -2,6 +2,7 @@ from listener import OutfitListener
 from clothing import Top, Bottom, Jacket
 from closet import Closet
 from outfitgenerator import OutfitGenerator
+from viberule import Casual
 
 
 class ConsoleOutfitListener(OutfitListener):
@@ -27,7 +28,7 @@ def main():
     closet.add_item(jacket)
 
     #Generator that reads from the closet
-    generator = OutfitGenerator(closet)
+    generator = OutfitGenerator(closet, Casual())
 
     # ConsoleOutfitListener that prints outfit results
     listener = ConsoleOutfitListener()

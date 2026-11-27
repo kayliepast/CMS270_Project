@@ -5,6 +5,8 @@ from outfitgenerator import OutfitGenerator
 from listener import OutfitListener
 from closet import Closet
 from main import ConsoleOutfitListener
+from viberule import Casual, Fancy, Comfy
+
 
 tshirt = Top("T-shirt", "white", "cotton", ["summer", "fall"])
 sweater = Top("Sweater", "blue", "knit", ["fall", "winter"])
@@ -12,12 +14,24 @@ jeans = Bottom("Jeans", "Black", "denim", ["summer", "fall", "winter"])
 trousers = Bottom("Trousers", "brown", "linen", ["spring", "summer", "fall"])
 waterproof_jacket = Jacket("Jacket", "pink", "Polyester", ["fall", "winter", "spring", "summer"], waterproof = True)
 leather_jacket = Jacket("Jacket", "black", "leather", ["fall", "winter"], waterproof = False)
+# clothes added to test the vibe rule
+tank = Top("Tank", "orange", "cotton",["summer"])
+leather_top = Top("Leather Top", "orange", "leather", ["summer"])
+blouse = Top("Blouse", " Navy ", "silk", ["summer"])
+orange_blouse = Top("Blouse", "orange", "silk", ["summer"])
+cotton_top = Top("T-shirt", "navy", "cotton", ["summer"])
+comfy_sweater = Top("Sweater", "gray", "knit", ["winter"])
+orange_top = Top("T-shirt", "orange", "cotton", ["winter"])
+linen_top = Top("Shirt", "gray", "linen", ["winter"])
+casual_top = Top("T-shirt", "orange", "polyester", ["summer"])
+fancy_top = Top("Blouse", "navy", "silk", ["summer"])
+pants = Bottom("Trousers", "cream", "linen", ["summer"])
 
 def make_generator(*items):
     closet = Closet()
     for item in items:
         closet.add_item(item)
-    generator = OutfitGenerator(closet)
+    generator = OutfitGenerator(closet, Casual())
     generator.add_outfit_listener(ConsoleOutfitListener())
     return generator
 
@@ -45,13 +59,14 @@ def test_light_fabric_temp():
     assert trousers.is_suitable("sunny", 59) is False
 
 
-
 def test_nonclothing_rejected():
     closet = Closet()
 
     with pytest.raises(TypeError):
         closet.add_item("shirt")
 
+def test_nonwaterproof_rejected():
+    assert leather_jacket.is_suitable("rainy", 75) is False
 
 
 # tests to make sure generator calls listener
@@ -135,3 +150,42 @@ def test_clear_closet():
     closet.clear()
 
     assert len(closet.get_items()) == 0
+
+def test_casual():
+    rule = Casual()
+
+    assert rule.pick([leather_top, tank]) is tank
+    assert rule.pick([leather_top]) is None
+    assert rule.pick([]) is None
+
+def test_fancy():
+    rule = Fancy()
+
+    assert rule.pick([orange_blouse, cotton_top, blouse]) is blouse
+    assert rule.pick([orange_blouse]) is None 
+    assert rule.pick([cotton_top]) is None
+    assert rule.pick([])is None
+
+def test_comfy():
+    rule = Comfy()
+
+    assert rule.pick([orange_top, linen_top, comfy_sweater]) is comfy_sweater
+    assert rule.pick([orange_top]) is None
+    assert rule.pick([linen_top]) is None
+    assert rule.pick([]) is None
+
+def test_generator_switches_vibe():
+    closet = Closet()
+    closet.add_item(casual_top)
+    closet.add_item(fancy_top)
+    closet.add_item(pants)
+
+    generator = OutfitGenerator(closet,Casual())
+    outfit = generator.generate("sunny", 75, "summer")
+
+    assert outfit == {"Top": casual_top, "Bottom": pants}
+
+    generator.set_vibe_rule(Fancy())
+    outfit = generator.generate("sunny", 75, "summer")
+
+    assert outfit == { "Top": fancy_top, "Bottom": pants}
