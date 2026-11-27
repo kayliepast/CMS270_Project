@@ -12,33 +12,31 @@ class Fancy(VibeRule):
     def pick(self, proper_clothing):
         matches = [
             item for item in proper_clothing
-            if item.get_fabric()
-            in {"chiffon, silk, wool, linen"}
-            and item.get_color()
-            in {"black, white, navy, burgundy, cream"}
+            if item.get_fabric().strip().lower()
+            in {"silk", "wool", "linen"}
+            and item.get_color().strip().lower()
+            in {"black", "white", "navy", "burgundy", "cream"}
         ]
         return random.choice(matches) if matches else None
 
 
 class Casual(VibeRule):
-    def pick(self.proper_clothing):
+    def pick(self, proper_clothing):
         matches = [
             item for item in proper_clothing
-            if item.get_fabric()
-            in {"cotton", "linen", "polyester"}
-            and item.get_color()
-            in {any}
+            if item.get_fabric().strip().lower()
+            in {"cotton", "linen", "polyester"}     
         ]
         return random.choice(matches) if matches else None
   
 
 class Comfy(VibeRule):
-    def pick(self.proper_clothing):
+    def pick(self, proper_clothing):
         matches = [
             item for item in proper_clothing
-            if item.get_fabric()
+            if item.get_fabric().strip().lower()
             in {"cotton", "fleece", "knit"}
-            and item.get_color()
+            and item.get_color().strip().lower()
             in {"gray", "beige", "white", "blue"}
         ]
         return random.choice(matches) if matches else None

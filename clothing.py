@@ -71,4 +71,12 @@ class Jacket(ClothingItem):
         
         return temperature <= 70
     
-
+def create_item(item_type, color, fabric, seasons, waterproof):
+    if item_type == "Top":
+        return Top(name, color, fabric, seasons)
+    elif item_type == "Bottom":
+        return Bottom(name, color, fabric, seasons)
+    elif item_type == "Jacket":
+        return Jacket(name, color, fabric, seasons, waterproof)
+    else:
+        return None

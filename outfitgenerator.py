@@ -1,15 +1,19 @@
 from clothing import WEATHER, Top, Bottom, Jacket
-from viberule import casual, fancy, comfy
 
 SEASONS = {"winter", "spring", "summer", "fall"}
 
 class OutfitGenerator:
-    def __init__(self, closet):
+    def __init__(self, closet, vibe_rule):
         self._closet = closet
         self._listeners = []
+        self._vibe_rule = vibe_rule
+
+    def set_vibe_rule(self, vibe_rule):
+        self._vibe_rule = vibe_rule 
 
     def add_outfit_listener(self, listener):
         self._listeners.append(listener)
+
 
     def generate(self, weather, temperature, season):
         weather = weather.lower()

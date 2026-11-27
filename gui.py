@@ -3,7 +3,7 @@ from tkinter import ttk
 from tkinter import messagebox
 
 from closet import Closet
-from clothing import Top, Bottom, Jacket, LIGHT, HEAVY
+from clothing import create_item, LIGHT, HEAVY
 from listener import OutfitListener
 from outfitgenerator import OutfitGenerator
 from viberule import Fancy, Comfy, Casual
@@ -86,7 +86,7 @@ tk.Label(add_frame, text="Fabric").place(x=10, y=125)
 #AI Generated Fabric Options
 fabric_entry = ttk.Combobox(
     add_frame,
-    values=sorted(LIGHT | HEAVY | {"denim", "leather", "polyester", "cotton"}),
+    values=sorted(LIGHT | HEAVY | {"denim", "leather", "polyester", "cotton", "silk", "knit", "fleece"}),
     state="readonly",
 )
 fabric_entry.place(x=75, y=125, width=160)
@@ -175,7 +175,7 @@ def show_fabric_guide():
         "affect the match.\n\n" 
         "Vibes\n"
         "• Casual:Any color in cotton, linen, or polyester  \n"
-        "• Fancy: Muted colors in chiffon, silk, linen, or wool \n"
+        "• Fancy: Muted colors in silk, linen, or wool \n"
         "• Comfy: Muted colors in cotton, fleece, or knit \n\n"
         ,
         parent=root,
@@ -208,16 +208,14 @@ def handle_add_item():
     if not all((item_type, name, color, fabric, seasons)):
         messagebox.showerror("Error", "Please fill in all fields and select at least one season.")
         return
-    
 
-    if item_type == "Top":
-        new_item = Top(name, color, fabric, seasons)
-    elif item_type == "Bottom":
-        new_item = Bottom(name, color, fabric, seasons)
-    elif item_type == "Jacket":
-        new_item = Jacket(name, color, fabric, seasons, waterproof_var.get() == "Yes")
-    else:
-        return
+    new_item = create_item(
+        item_type, name, color, fabric, seasons 
+        waterproof_var.get() == "Yes"
+    )
+
+    if new_item is None:
+        Messagebox.showerror("Error, Please select valid clothing type")
     
     
 
@@ -291,8 +289,10 @@ def handle_generate_outfit():
 
     weather = weather_menu.get()
     season = season_menu.get()
+    vibe = vibe_menu.get()
 
     try:
+        generator.set_vibe_rule(vibe_rules[vibe])
         generator.generate(weather, temperature, season)
     except ValueError as e:
         outfit_listener.outfit_failed(str(e))
